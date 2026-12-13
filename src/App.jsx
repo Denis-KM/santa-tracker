@@ -15,6 +15,12 @@ export default function App() {
   const [follow, setFollow] = useState(false)
 
   const state = getSantaState(timeline, clock.time)
+  // Starting the replay long before takeoff would take ages, so jump to the start.
+  const handleTogglePlay = () => {
+    if (!clock.isPlaying && state.status === 'waiting') clock.seek(timeline[0].arrival - 5 * 60 * 1000)
+    clock.togglePlay()
+  }
+
   const sliderMin = timeline[0].arrival - HOUR
   const sliderMax = timeline[timeline.length - 1].arrival + HOUR
 
@@ -51,7 +57,7 @@ export default function App() {
             speed={clock.speed}
             onSeek={clock.seek}
             onGoLive={clock.goLive}
-            onTogglePlay={clock.togglePlay}
+            onTogglePlay={handleTogglePlay}
             onSpeedChange={clock.setSpeed}
           />
           <StopList timeline={timeline} time={clock.time} nextId={state.next?.id} />
