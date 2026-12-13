@@ -67,3 +67,44 @@ h1, h2, h3, .display-font {
   background: var(--night-3);
   height: 8px;
 }
+
+.stop-list-wrap {
+  min-height: 0;
+}
+
+.stop-list {
+  overflow-y: auto;
+  max-height: 340px;
+}
+
+.stop-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.25rem;
+  border-bottom: 1px solid var(--night-3);
+  opacity: 0.55;
+}
+
+.stop-item.is-visited {
+  opacity: 1;
+}
+
+.stop-item.is-next {
+  opacity: 1;
+  background: rgba(232, 182, 76, 0.1);
+  border-radius: 8px;
+}
+
+.stop-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #9fb3cc;
+  flex-shrink: 0;
+}
+
+.stop-item.is-visited .stop-dot {
+  background: var(--gold);
+  border-color: var(--gold);
+}
