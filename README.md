@@ -1,16 +1,37 @@
-# React + Vite
+# Tracker Świętego Mikołaja
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A school project: a web app (UI in Polish) that shows Santa's route around the world on Christmas Eve.
+Santa's position is **simulated** from a fixed list of 30 stops and the current time.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Map with Santa's sleigh, the route flown so far and the whole planned route
+- Countdown to the next stop, sleigh speed and journey progress
+- List of visited and upcoming places (times in Polish time)
+- "Time machine": slider, play/pause and replay speed, so the app can be demoed any day
+- "Follow Santa" switch, responsive layout (desktop and phone)
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19, Vite, Bootstrap 5, Leaflet + react-leaflet, Vitest
 
-## Expanding the Oxlint configuration
+## Running
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev      # development server
+npm test         # unit tests
+npm run build    # production build
+```
+
+## Structure
+
+```
+src/
+  components/   Header, MapView, StatusPanel, StopList, TimeControls
+  hooks/        useSimulatedTime (live clock + time machine)
+  utils/        geo (interpolation), santa (timeline, state, trail), format
+  data/         route.js - the list of stops
+```
+
+Map tiles: OpenStreetMap / CARTO.
