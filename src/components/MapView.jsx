@@ -38,8 +38,8 @@ export default function MapView({ timeline, time, state, follow }) {
       className="santa-map"
     >
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
 
       <Polyline positions={fullRoute} pathOptions={{ color: '#9fb3cc', weight: 1.5, dashArray: '4 6', opacity: 0.5 }} />

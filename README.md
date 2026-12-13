@@ -34,4 +34,4 @@ src/
   data/         route.js - the list of stops
 ```
 
-Map tiles: OpenStreetMap / CARTO.
+Map tiles: OpenStreetMap (no API key needed), darkened with a CSS filter.
