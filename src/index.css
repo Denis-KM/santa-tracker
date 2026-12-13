@@ -1,1 +1,36 @@
+:root {
+  --night: #0e1a2b;
+  --night-2: #16263d;
+  --night-3: #21365a;
+  --snow: #f3f7fa;
+  --candy: #c8323c;
+  --pine: #2f8f6b;
+  --gold: #e8b64c;
+  --bs-body-bg: var(--night);
+  --bs-body-color: var(--snow);
+  --bs-body-font-family: 'Nunito Sans', system-ui, sans-serif;
+}
 
+body {
+  background: var(--night);
+  min-height: 100vh;
+}
+
+h1, h2, h3, .display-font {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.panel {
+  background: var(--night-2);
+  border: 1px solid var(--night-3);
+  border-radius: 14px;
+}
+
+.text-muted-soft {
+  color: #9fb3cc;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
