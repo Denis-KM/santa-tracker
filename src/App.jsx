@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import Header from './components/Header'
 import MapView from './components/MapView'
 import StatusPanel from './components/StatusPanel'
@@ -12,6 +12,7 @@ const HOUR = 3600 * 1000
 export default function App() {
   const timeline = useMemo(() => buildTimeline(getTrackerYear()), [])
   const clock = useSimulatedTime()
+  const [follow, setFollow] = useState(false)
 
   const state = getSantaState(timeline, clock.time)
   const sliderMin = timeline[0].arrival - HOUR
@@ -24,7 +25,18 @@ export default function App() {
       <div className="row g-3">
         <div className="col-lg-8">
           <div className="map-wrap">
-            <MapView timeline={timeline} time={clock.time} state={state} />
+            <MapView timeline={timeline} time={clock.time} state={state} follow={follow} />
+            <div className="form-check form-switch follow-toggle">
+              <input
+                className="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="follow"
+                checked={follow}
+                onChange={(e) => setFollow(e.target.checked)}
+              />
+              <label className="form-check-label" htmlFor="follow">Śledź Mikołaja</label>
+            </div>
           </div>
         </div>
 

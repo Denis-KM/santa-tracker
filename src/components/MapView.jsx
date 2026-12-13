@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import L from 'leaflet'
-import { MapContainer, TileLayer, Marker, Polyline, CircleMarker, Popup } from 'react-leaflet'
+import { useEffect } from 'react'
+import { MapContainer, TileLayer, Marker, Polyline, CircleMarker, Popup, useMap } from 'react-leaflet'
 import { buildTrail } from '../utils/santa'
 import { formatDateTime } from '../utils/format'
 
@@ -11,7 +12,16 @@ const santaIcon = L.divIcon({
   iconAnchor: [22, 22],
 })
 
-export default function MapView({ timeline, time, state }) {
+// Keeps the map centered on Santa while "follow" is turned on.
+function FollowSanta({ position, enabled }) {
+  const map = useMap()
+  useEffect(() => {
+    if (enabled) map.panTo([position.lat, position.lng], { animate: true })
+  }, [map, enabled, position.lat, position.lng])
+  return null
+}
+
+export default function MapView({ timeline, time, state, follow }) {
   // The whole route as a faint dashed line - computed only once.
   const fullRoute = useMemo(
     () => buildTrail(timeline, timeline[timeline.length - 1].arrival + 1),
@@ -60,6 +70,7 @@ export default function MapView({ timeline, time, state }) {
         )
       })}
 
+      <FollowSanta position={state.position} enabled={follow} />
       <Marker position={[state.position.lat, state.position.lng]} icon={santaIcon} zIndexOffset={1000} />
     </MapContainer>
   )
