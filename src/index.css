@@ -53,3 +53,17 @@ h1, h2, h3, .display-font {
   border: 3px solid var(--snow);
   box-shadow: 0 0 0 6px rgba(200, 50, 60, 0.3), 0 4px 14px rgba(0, 0, 0, 0.5);
 }
+
+.countdown {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.5rem;
+}
+
+.progress {
+  background: var(--night-3);
+  height: 8px;
+}
