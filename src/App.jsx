@@ -1,3 +1,50 @@
+import { useMemo } from 'react'
+import Header from './components/Header'
+import MapView from './components/MapView'
+import StatusPanel from './components/StatusPanel'
+import StopList from './components/StopList'
+import TimeControls from './components/TimeControls'
+import { useSimulatedTime } from './hooks/useSimulatedTime'
+import { buildTimeline, getSantaState, getTrackerYear } from './utils/santa'
+
+const HOUR = 3600 * 1000
+
 export default function App() {
-  return <h1 className="p-4">Tracker Świętego Mikołaja</h1>
+  const timeline = useMemo(() => buildTimeline(getTrackerYear()), [])
+  const clock = useSimulatedTime()
+
+  const state = getSantaState(timeline, clock.time)
+  const sliderMin = timeline[0].arrival - HOUR
+  const sliderMax = timeline[timeline.length - 1].arrival + HOUR
+
+  return (
+    <div className="container-xl pb-4">
+      <Header status={state.status} isLive={clock.isLive} />
+
+      <div className="row g-3">
+        <div className="col-lg-8">
+          <div className="map-wrap">
+            <MapView timeline={timeline} time={clock.time} state={state} />
+          </div>
+        </div>
+
+        <div className="col-lg-4 d-flex flex-column gap-3">
+          <StatusPanel state={state} time={clock.time} />
+          <TimeControls
+            time={clock.time}
+            min={sliderMin}
+            max={sliderMax}
+            isLive={clock.isLive}
+            isPlaying={clock.isPlaying}
+            speed={clock.speed}
+            onSeek={clock.seek}
+            onGoLive={clock.goLive}
+            onTogglePlay={clock.togglePlay}
+            onSpeedChange={clock.setSpeed}
+          />
+          <StopList timeline={timeline} time={clock.time} nextId={state.next?.id} />
+        </div>
+      </div>
+    </div>
+  )
 }

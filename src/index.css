@@ -108,3 +108,17 @@ h1, h2, h3, .display-font {
   background: var(--gold);
   border-color: var(--gold);
 }
+
+.map-wrap {
+  height: 60vh;
+  min-height: 380px;
+}
+
+@media (min-width: 992px) {
+  .map-wrap {
+    height: calc(100vh - 140px);
+    min-height: 560px;
+    position: sticky;
+    top: 12px;
+  }
+}
