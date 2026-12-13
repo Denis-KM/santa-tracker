@@ -62,11 +62,10 @@ export function buildTrail(timeline, time, stepsPerLeg = 24) {
   }
   if (state.visited.length > 0) points.push(state.visited[state.visited.length - 1])
   if (state.status === 'flying') {
-    const leg = Math.max(2, Math.ceil(stepsPerLeg * (state.progress >= 0 ? 1 : 0)))
     const t = (time - state.prev.arrival) / (state.next.arrival - state.prev.arrival)
-    for (let s = 1; s <= leg; s++) {
-      if (s / leg > t) break
-      points.push(interpolate(state.prev, state.next, s / leg))
+    for (let s = 1; s < stepsPerLeg; s++) {
+      if (s / stepsPerLeg >= t) break
+      points.push(interpolate(state.prev, state.next, s / stepsPerLeg))
     }
     points.push(state.position)
   }
